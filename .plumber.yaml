@@ -1,0 +1,19 @@
+# What differs from Plumber's defaults for .github/workflows/plumber.yml:
+# https://github.com/getplumber/plumber/blob/main/defaultConfig/.plumber.yaml
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    # The actions the iOS build and the GitHub release already use
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - maxim-lobanov/setup-xcode
+        - softprops/action-gh-release
+
+    # Every release tag starts with v, and the tag ruleset covers v*.
+    # Delete this block if the ruleset is extended to all tags.
+    tagMustBeProtected:
+      namePatterns:
+        - "v*"
